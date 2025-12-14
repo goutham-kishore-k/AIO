@@ -27,7 +27,7 @@ function Auth0ProviderInner({ children }: Auth0ProviderWithNavigateProps) {
   const auth0CallbackUrl = 
     process.env.VITE_AUTH0_CALLBACK_URL || 
     process.env.REACT_APP_AUTH0_CALLBACK_URL || 
-    'http://localhost:4041/callback'
+    `${window.location.origin}/callback`
 
   const auth0Audience = 
     process.env.VITE_AUTH0_AUDIENCE || 
