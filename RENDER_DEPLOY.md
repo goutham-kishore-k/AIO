@@ -12,9 +12,13 @@ Render doesn't install `devDependencies` in production, so `ts-node` is not avai
    - `start`: Runs compiled JavaScript from `dist/index.js`
    - `start:prod`: Builds then starts (one command for Render)
 
-2. **Created `render.yaml`** for infrastructure-as-code deployment
+2. **Moved TypeScript and type definitions to `dependencies`**:
+   - Render needs these to compile the TypeScript code during build
+   - Includes: `typescript`, `@types/express`, `@types/node`, etc.
 
-3. **Fixed environment files**: Uncommented `MONGODB_URI`
+3. **Created `render.yaml`** for infrastructure-as-code deployment
+
+4. **Fixed environment files**: Uncommented `MONGODB_URI`
 
 ## Deployment Steps for Render
 
@@ -23,9 +27,11 @@ Render doesn't install `devDependencies` in production, so `ts-node` is not avai
 1. **Commit and push**:
    ```bash
    git add .
-   git commit -m "Fix Render deployment with proper build scripts"
+   git commit -m "Fix Render deployment: move TypeScript types to dependencies"
    git push
    ```
+   
+   ⚠️ **Important**: Make sure `package-lock.json` is committed. Render uses it for faster, reproducible builds with `npm ci`.
 
 2. **Create Render Blueprint**:
    - Go to [Render Dashboard](https://dashboard.render.com)
@@ -44,7 +50,7 @@ Render doesn't install `devDependencies` in production, so `ts-node` is not avai
    - Click "New +" → "Web Service"
    - Connect repository: `goutham-kishore-k/AIO`
    - Root directory: `backend`
-   - Build Command: `npm install && npm run build`
+   - Build Command: `npm ci && npm run build`
    - Start Command: `npm run start`
 
 2. **Environment Variables** (add in Render dashboard):
