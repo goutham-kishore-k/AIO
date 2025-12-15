@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    publicDir: 'public',
     server: {
       port: serverPort,
       host: serverHost,
@@ -24,6 +25,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       sourcemap: true,
+      emptyOutDir: true,
     },
   }
 })
