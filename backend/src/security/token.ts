@@ -1,4 +1,5 @@
 import jwt, { SignOptions } from 'jsonwebtoken';
+import { env } from '../config/env';
 
 export interface JwtPayload {
   userId: string;
@@ -9,8 +10,8 @@ export interface JwtPayload {
 }
 
 export class TokenService {
-  private jwtSecret: string = process.env.JWT_SECRET || 'your-secret-key-change-this';
-  private jwtExpire: string = process.env.JWT_EXPIRE || '7d';
+  private jwtSecret: string = env.jwtSecret;
+  private jwtExpire: string = env.jwtExpire;
 
   generateToken(payload: JwtPayload): string {
     return jwt.sign(payload, this.jwtSecret, {

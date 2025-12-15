@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useAuth0 } from '@auth0/auth0-react'
 import { friendsAPI, Friend } from '../services/personal.service'
+import { appEnv } from '../config/env'
 import '../styles/personal.css'
 
 export const FriendsList: React.FC = () => {
@@ -28,8 +29,8 @@ export const FriendsList: React.FC = () => {
       try {
         const token = await getAccessTokenSilently({
           authorizationParams: {
-            audience: process.env.VITE_AUTH0_AUDIENCE || `https://${process.env.VITE_AUTH0_DOMAIN || 'gouthamdev.us.auth0.com'}/api/v2/`,
-            scope: 'openid profile email',
+            audience: appEnv.auth0Audience,
+            scope: appEnv.auth0Scope,
           },
         })
         localStorage.setItem('accessToken', token)

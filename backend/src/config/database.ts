@@ -1,17 +1,21 @@
 import mongoose from 'mongoose';
+import { env } from './env';
 
 export async function connectDatabase() {
   try {
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/aio-square';
-    
+    const mongoUri = env.mongoUri;
+
     await mongoose.connect(mongoUri);
     console.log('✅ MongoDB connected successfully');
     
     return mongoose.connection;
   } catch (error) {
-    console.warn('⚠️  MongoDB connection failed (development mode - continuing without database):', (error as any).message);
-    // In development, allow server to run without MongoDB
-    // In production, you should set MongoDB URI and handle this differently
+    if (env.nodeEnv === 'production') {
+      console.error('❌ MongoDB connection failed. Shutting down in production.');
+      throw error;
+    }
+
+    console.warn('⚠️  MongoDB connection failed (non-production) - server will continue:', (error as any).message);
   }
 }
 

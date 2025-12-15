@@ -1,20 +1,19 @@
 import express, { Express } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { connectDatabase } from './config/database';
 import authRoutes from './api/auth.routes';
 import workspaceRoutes from './api/workspace.routes';
 import personalRoutes from './api/personal.routes';
 import profileRoutes from './api/profile.routes';
-
-dotenv.config();
+import { env } from './config/env';
 
 const app: Express = express();
-const PORT = process.env.PORT || 5000;
+
+const corsOrigins = env.corsOrigins.length === 1 ? env.corsOrigins[0] : env.corsOrigins;
 
 // Middleware
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000'
+  origin: corsOrigins
 }));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
@@ -49,9 +48,9 @@ const startServer = async () => {
     // Connect to database
     await connectDatabase();
 
-    app.listen(PORT, () => {
-      console.log(`🚀 AIO² Backend running on http://localhost:${PORT}`);
-      console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+    app.listen(env.port, () => {
+      console.log(`🚀 AIO² Backend running on http://localhost:${env.port}`);
+      console.log(`Environment: ${env.nodeEnv}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

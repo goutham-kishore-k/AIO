@@ -1,5 +1,6 @@
 import axios from 'axios';
 import jwt from 'jsonwebtoken';
+import { env } from '../config/env';
 
 export interface Auth0Payload {
   sub: string;
@@ -9,8 +10,8 @@ export interface Auth0Payload {
 }
 
 export class Auth0Service {
-  private auth0Domain: string = process.env.AUTH0_DOMAIN || 'gouthamdev.us.auth0.com';
-  private auth0Audience: string = process.env.AUTH0_AUDIENCE || '';
+  private auth0Domain: string = env.auth0Domain;
+  private auth0Audience: string = env.auth0Audience;
   private cachedKeys: Map<string, any> = new Map();
 
   /**
@@ -19,6 +20,10 @@ export class Auth0Service {
    */
   private async getPublicKeys(): Promise<Map<string, any>> {
     try {
+      if (!this.auth0Domain) {
+        throw new Error('Auth0 domain not configured');
+      }
+
       const response = await axios.get(
         `https://${this.auth0Domain}/.well-known/jwks.json`,
         { timeout: 5000 }

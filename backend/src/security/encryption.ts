@@ -1,11 +1,12 @@
 import crypto from 'crypto';
+import { env } from '../config/env';
 
 export class EncryptionService {
-  private algorithm: string = process.env.ENCRYPTION_ALGORITHM || 'aes-256-cbc';
+  private algorithm: string = env.encryptionAlgorithm;
   private key: Buffer;
 
   constructor() {
-    const keyString = process.env.ENCRYPTION_KEY || 'default-32-character-key-change-this';
+    const keyString = env.encryptionKey;
     this.key = Buffer.from(keyString.padEnd(32, '0').slice(0, 32));
   }
 

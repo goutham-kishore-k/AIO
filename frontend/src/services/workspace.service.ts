@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { appEnv } from '../config/env';
 
-const API_URL = process.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = appEnv.apiUrl;
 
 export const workspaceAPI = axios.create({
   baseURL: `${API_URL}/workspace`,

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useAuth0 } from '@auth0/auth0-react'
+import { appEnv } from '../config/env'
 
 /**
  * Hook to manage Auth0 token storage in localStorage
@@ -17,8 +18,8 @@ export const useTokenManagement = () => {
           // Get Auth0 access token with audience to get a proper JWT
           const token = await getAccessTokenSilently({
             authorizationParams: {
-              audience: process.env.VITE_AUTH0_AUDIENCE || `https://${process.env.VITE_AUTH0_DOMAIN || 'gouthamdev.us.auth0.com'}/api/v2/`,
-              scope: 'openid profile email',
+              audience: appEnv.auth0Audience,
+              scope: appEnv.auth0Scope,
             },
           });
 
